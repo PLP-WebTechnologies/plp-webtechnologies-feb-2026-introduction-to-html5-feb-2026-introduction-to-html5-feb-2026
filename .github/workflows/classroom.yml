@@ -1,0 +1,29 @@
+name: Week 1 Autograder
+on: [push]
+
+jobs:
+  grade-assignment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 1. Check for the main heading
+      - name: Check for H1 Name
+        run: grep -i "<h1>" index.html
+
+      # 2. Check for the Biography paragraph
+      - name: Check for About Me Paragraph
+        run: grep -i "<p>" index.html
+
+      # 3. Check for the Skill List
+      - name: Check for Unordered List
+        run: grep -i "<ul>" index.html && grep -i "<li>" index.html
+
+      # 4. Check for Profile Image
+      - name: Check for Image Tag
+        run: grep -i "<img" index.html
+
+      # 5. Check for External Link
+      - name: Check for Anchor Tag (Link)
+        run: grep -i "<a" index.html
